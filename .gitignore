@@ -1,0 +1,31 @@
+# Environments
+.env
+.venv
+venv/
+env/
+
+# Python Cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Data and Uploads
+# (We don't want to commit sensitive compliance documents or database files)
+data/blob_storage/local/*
+!data/blob_storage/local/.gitkeep
+data/vector_store/qdrant_data/
+
+# Logs
+*.log
+
+# Docker
+.dockerignore
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# IDEs
+.vscode/
+.idea/
