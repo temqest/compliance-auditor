@@ -13,11 +13,11 @@ def retrieve_relevant_chunks(query: str, limit: int = 5) -> list[dict]:
     
     # Search Qdrant
     try:
-        search_result = client.search(
+        search_result = client.query_points(
             collection_name=settings.collection_name,
-            query_vector=query_vector,
+            query=query_vector,
             limit=limit
-        )
+        ).points
     except Exception as e:
         print(f"Error querying Qdrant: {e}")
         return []

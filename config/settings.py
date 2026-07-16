@@ -19,8 +19,11 @@ class Settings(BaseSettings):
     embedding_model: str = "all-MiniLM-L6-v2" # lightweight local model
     
     # LLM Configuration
-    gemini_api_key: str = "sk-placeholder"
-    llm_model: str = "gemini-2.5-flash"
+    celery_result_backend: str = "redis://localhost:6379/0"
+    model_reasoning: str = "llama-3.3-70b-versatile"
+    model_function_calling: str = "llama-3.3-70b-versatile"
+    model_text_to_text: str = "llama-3.3-70b-versatile"
+    ai_api_key: str = "sk-placeholder"
 
     model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8", extra="ignore")
 

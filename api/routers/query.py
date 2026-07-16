@@ -27,7 +27,7 @@ async def ask_question(request: QueryRequest):
     messages = build_strict_auditor_prompt(request.question, retrieved_chunks)
     
     # 3. Generate response from LLM
-    llm_response = generate_completion(messages)
+    llm_response = generate_completion(messages, task_type="reasoning")
     
     # 4. Format output with strict attribution
     final_response = format_audit_response(request.question, llm_response, retrieved_chunks)

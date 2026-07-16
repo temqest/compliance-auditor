@@ -1,30 +1,24 @@
-from google import genai
-from google.genai import types
+from groq import Groq
 from config.settings import settings
 
-def generate_completion(messages: list[dict]) -> str:
-    """Sends a chat completion request to the Gemini LLM."""
-    if settings.gemini_api_key == "sk-placeholder" or not settings.gemini_api_key:
-        return "Simulated LLM Response: You need to configure GEMINI_API_KEY in your .env file to generate real answers."
+def generate_completion(messages: list[dict], task_type: str = "text_to_text") -> str:
+    """Sends a chat completion request to the Groq LLM with task routing."""
+    if settings.ai_api_key == "sk-placeholder" or not settings.ai_api_key:
+        return "Simulated LLM Response: You need to configure AI_API_KEY in your .env file to generate real answers."
         
-    client = genai.Client(api_key=settings.gemini_api_key)
+    client = Groq(api_key=settings.ai_api_key)
     
-    system_instruction = ""
-    user_prompt = ""
-    
-    # Parse our standard message list format
-    for msg in messages:
-        if msg["role"] == "system":
-            system_instruction = msg["content"]
-        elif msg["role"] == "user":
-            user_prompt = msg["content"]
+    # Route to the appropriate model based on task_type
+    if task_type == "reasoning":
+        model = settings.model_reasoning
+    elif task_type == "function_calling":
+        model = settings.model_function_calling
+    else:
+        model = settings.model_text_to_text
             
-    response = client.models.generate_content(
-        model=settings.llm_model,
-        contents=user_prompt,
-        config=types.GenerateContentConfig(
-            system_instruction=system_instruction,
-            temperature=0.0, # Zero temperature for strict compliance rules
-        )
+    response = client.chat.completions.create(
+        model=model,
+        messages=messages,
+        temperature=0.0, # Zero temperature for strict compliance rules
     )
-    return response.text
+    return response.choices[0].message.content
